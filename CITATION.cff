@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the associated manuscript and software artifact."
+title: "TokenOps: Outcome-Aware AI FinOps for Enterprise LLM Systems"
+authors:
+  - family-names: Gupta
+    given-names: Saurabh
+    email: saurabhgupta.ai26@gmail.com
+repository-code: "https://github.com/ApexDataWorld/outcome-aware-ai-finops-tokenops"
+license: Apache-2.0
+version: 0.1.0
+date-released: 2026-06-03
+keywords:
+  - LLM
+  - FinOps
+  - TokenOps
+  - LLMOps
+  - RAG
+  - enterprise AI
+  - benchmarking
+  - reproducibility
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Gupta
+      given-names: Saurabh
+  title: "TokenOps: Outcome-Aware AI FinOps for Enterprise LLM Systems"
+  year: 2026
+  notes: "Manuscript submitted for ACM TIST review"

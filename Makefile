@@ -1,4 +1,4 @@
-.PHONY: install test benchmark ablation pareto sensitivity accounting-diagnostic paper-artifacts verify reproduce clean
+.PHONY: install test benchmark ablation pareto sensitivity accounting-diagnostic paper-artifacts manifest verify reproduce clean
 
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 
@@ -26,10 +26,13 @@ accounting-diagnostic:
 paper-artifacts:
 	$(PYTHON) scripts/generate_paper_artifacts.py
 
+manifest:
+	$(PYTHON) scripts/generate_results_manifest.py
+
 verify:
 	$(PYTHON) scripts/verify_outputs.py
 
-reproduce: clean test benchmark ablation pareto sensitivity paper-artifacts accounting-diagnostic verify
+reproduce: clean test benchmark ablation pareto sensitivity paper-artifacts accounting-diagnostic manifest verify
 
 clean:
 	$(PYTHON) scripts/clean_results.py

@@ -72,19 +72,64 @@ def apply_multiple_testing_correction(
     if not valid:
         return results
 
+    from statsmodels.stats.multitest import multipletests
+
     indices, p_values = zip(*valid)
-    order = np.argsort(p_values)
-    sorted_p = np.asarray(p_values)[order]
-    m = len(sorted_p)
-    adjusted = np.empty(m, dtype=float)
-    running = 1.0
-    for rank_idx in range(m - 1, -1, -1):
-        rank = rank_idx + 1
-        running = min(running, sorted_p[rank_idx] * m / rank)
-        adjusted[rank_idx] = running
-    reject = adjusted <= alpha
-    for sorted_pos, original_pos in enumerate(order):
-        row = results[indices[original_pos]]
-        row["p_value_corrected"] = round(float(min(adjusted[sorted_pos], 1.0)), 6)
-        row["reject_corrected"] = bool(reject[sorted_pos])
+    reject, p_corrected, _, _ = multipletests(p_values, alpha=alpha, method=method)
+    for idx, rej, pc in zip(indices, reject, p_corrected):
+        row = results[idx]
+        row["p_value_corrected"] = round(float(pc), 6)
+        row["reject_corrected"] = bool(rej)
     return results
+
+
+def bootstrap_cgca_difference(
+    baseline_df,
+    challenger_df,
+    cost_layer: str = "workflow",
+    n_bootstrap: int = 1000,
+    seed: int = 2026,
+) -> dict:
+    """Bootstrap aggregate CGCA difference for one cost layer.
+
+    Peer-review motivation:
+    CGCA is an aggregate ratio. A per-row test can reverse the sign and
+    contradict the main table. This resamples paired request IDs and computes
+    challenger-minus-baseline aggregate CGCA. Lower CGCA is better.
+    """
+
+    base = baseline_df.sort_values("request_id").reset_index(drop=True)
+    comp = challenger_df.sort_values("request_id").reset_index(drop=True)
+    if len(base) != len(comp):
+        raise ValueError("baseline and challenger must have the same number of paired rows")
+
+    def costs(df):
+        if cost_layer == "model":
+            cols = [c for c in ["cost_model", "cost_retrieval", "cost_tool"] if c in df.columns]
+            return df[cols].sum(axis=1) if cols else df["cost_total"]
+        if cost_layer == "workflow":
+            return df["cost_total"]
+        raise ValueError(f"Unknown cost_layer: {cost_layer}")
+
+    def cgca(df):
+        denom = int((df["correct"] & df["grounded"]).sum())
+        return float("inf") if denom == 0 else float(costs(df).sum() / denom)
+
+    rng = np.random.default_rng(seed)
+    n = len(base)
+    diffs = []
+    for _ in range(n_bootstrap):
+        idx = rng.integers(0, n, size=n)
+        diff = cgca(comp.iloc[idx]) - cgca(base.iloc[idx])
+        if np.isfinite(diff):
+            diffs.append(diff)
+    diffs = np.asarray(diffs, dtype=float)
+    if diffs.size == 0:
+        return {"effect_size": np.nan, "ci_lower": np.nan, "ci_upper": np.nan, "p_value": np.nan}
+    p_value = min(1.0, 2.0 * min(float(np.mean(diffs <= 0)), float(np.mean(diffs >= 0))))
+    return {
+        "effect_size": float(np.mean(diffs)),
+        "ci_lower": float(np.quantile(diffs, 0.025)),
+        "ci_upper": float(np.quantile(diffs, 0.975)),
+        "p_value": p_value,
+    }

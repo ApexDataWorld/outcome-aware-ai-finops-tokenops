@@ -7,7 +7,7 @@ import pandas as pd
 from tokenops.metrics.cost_metrics import cgca
 from tokenops.metrics.latency_metrics import p95_latency
 from tokenops.metrics.quality_metrics import groundedness_rate, success_rate
-from tokenops.metrics.statistics import apply_multiple_testing_correction, bootstrap_ci, effect_size_mean_diff, mcnemar_test, paired_t_test
+from tokenops.metrics.statistics import apply_multiple_testing_correction, bootstrap_cgca_difference, bootstrap_ci, effect_size_mean_diff, mcnemar_test, paired_t_test
 from tokenops.metrics.token_metrics import compute_all_metrics, prompt_tax, retrieval_waste_rate, tei_1m
 
 
@@ -17,6 +17,8 @@ DISPLAY_NAMES = {
     "mean_cost_per_task": "Mean Cost / Task",
     "cost": "Mean Cost / Task",
     "cgca": "CGCA",
+    "cgca_workflow": "CGCA Workflow",
+    "cgca_model": "CGCA Model",
     "tei_1m": "TEI\\_1M",
     "success_rate": "Success",
     "success": "Success",
@@ -173,22 +175,32 @@ def ablation_table(summary: pd.DataFrame) -> pd.DataFrame:
 
 def statistical_tests(df: pd.DataFrame) -> pd.DataFrame:
     base = df[df["configuration"] == "C0_baseline"].sort_values("request_id")
-    metrics = ["cost_per_task", "cgca", "tei_1m", "success_rate", "groundedness", "raf", "rwr", "latency"]
+    metrics = ["cost_per_task", "cgca_model", "cgca_workflow", "tei_1m", "success_rate", "groundedness", "raf", "rwr", "latency"]
     rows = []
     for config in sorted(c for c in df["configuration"].unique() if c != "C0_baseline"):
         comp = df[df["configuration"] == config].sort_values("request_id")
         for metric in metrics:
-            a, b, test = _request_level_metric(base, comp, metric)
-            diff = b - a
-            if diff.size == 0 or np.nanstd(diff) == 0:
-                lo, hi, pval = np.nan, np.nan, np.nan
+            if metric in {"cgca_model", "cgca_workflow"}:
+                layer = "model" if metric == "cgca_model" else "workflow"
+                boot = bootstrap_cgca_difference(base, comp, cost_layer=layer, n_bootstrap=1000)
+                effect = boot["effect_size"]
+                lo = boot["ci_lower"]
+                hi = boot["ci_upper"]
+                pval = boot["p_value"]
+                test = f"bootstrap_aggregate_{metric}"
             else:
-                lo, hi = bootstrap_ci(diff, np.nanmean, n_boot=300)
-                pval = mcnemar_test(a, b) if test == "mcnemar" else paired_t_test(a, b)
+                a, b, test = _request_level_metric(base, comp, metric)
+                diff = b - a
+                effect = effect_size_mean_diff(a, b)
+                if diff.size == 0 or np.nanstd(diff) == 0:
+                    lo, hi, pval = np.nan, np.nan, np.nan
+                else:
+                    lo, hi = bootstrap_ci(diff, np.nanmean, n_boot=300)
+                    pval = mcnemar_test(a, b) if test == "mcnemar" else paired_t_test(a, b)
             rows.append({
                 "metric": metric,
                 "comparison": f"{config}_vs_C0_baseline",
-                "effect_size": effect_size_mean_diff(a, b),
+                "effect_size": effect,
                 "ci_lower": lo,
                 "ci_upper": hi,
                 "p_value": pval,

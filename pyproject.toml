@@ -5,18 +5,38 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "outcome-aware-ai-finops-tokenops"
 version = "0.1.0"
-description = "Reproducible synthetic TokenOps benchmark for outcome-aware AI FinOps."
+description = "Reproducible benchmark for outcome-aware LLM cost governance and TokenOps."
+readme = "README.md"
 requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [
+  { name = "Saurabh Gupta", email = "saurabhgupta.ai26@gmail.com" }
+]
+keywords = [
+  "LLM",
+  "FinOps",
+  "TokenOps",
+  "LLMOps",
+  "RAG",
+  "benchmarking",
+  "cost governance",
+  "enterprise AI"
+]
 dependencies = [
-  "numpy",
-  "pandas",
-  "scipy",
-  "scikit-learn",
-  "matplotlib",
-  "pydantic",
-  "pyyaml",
-  "pytest",
-  "tqdm",
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "scipy>=1.10",
+  "scikit-learn>=1.3",
+  "matplotlib>=3.7",
+  "pydantic>=2.0",
+  "pyyaml>=6.0",
+  "tqdm>=4.65",
+  "statsmodels>=0.14.0"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.0"
 ]
 
 [tool.setuptools.packages.find]

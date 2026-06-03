@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import json
 
 import pandas as pd
 
@@ -45,4 +46,16 @@ if __name__ == "__main__":
     out.parent.mkdir(parents=True, exist_ok=True)
     diagnostic = build_diagnostic()
     diagnostic.to_csv(out, index=False)
+    diagnostic.to_csv("results/tables/cost_accounting_diagnostics.csv", index=False)
+    traces = pd.read_json("results/traces/tokenops_traces.jsonl", lines=True)
+    summary = {
+        "rows": int(len(traces)),
+        "configurations": sorted(traces["configuration"].unique().tolist()),
+        "requests_per_configuration": {
+            k: int(v) for k, v in traces.groupby("configuration")["request_id"].nunique().items()
+        },
+        "cache_validated_count": int((traces["cache_hit"] & traces["cache_validated"]).sum()),
+        "human_escalated_count": int(traces["human_escalated"].sum()),
+    }
+    Path("results/traces/trace_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(diagnostic.to_string(index=False))

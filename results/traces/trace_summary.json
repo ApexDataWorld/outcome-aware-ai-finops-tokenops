@@ -1,0 +1,23 @@
+{
+  "rows": 70000,
+  "configurations": [
+    "C0_baseline",
+    "C1_budgeted",
+    "C2_context_optimized",
+    "C3_routed",
+    "C3a_routed_only",
+    "C4_cached",
+    "C5_full_tokenops"
+  ],
+  "requests_per_configuration": {
+    "C0_baseline": 10000,
+    "C1_budgeted": 10000,
+    "C2_context_optimized": 10000,
+    "C3_routed": 10000,
+    "C3a_routed_only": 10000,
+    "C4_cached": 10000,
+    "C5_full_tokenops": 10000
+  },
+  "cache_validated_count": 4438,
+  "human_escalated_count": 838
+}

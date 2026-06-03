@@ -1,0 +1,64 @@
+{
+  "generated_at": "2026-06-03",
+  "repository": "outcome-aware-ai-finops-tokenops",
+  "paper": "TokenOps: Outcome-Aware AI FinOps for Enterprise LLM Systems",
+  "artifact_version": "v0.1.0",
+  "seed": 2026,
+  "num_requests": 10000,
+  "artifacts": [
+    {
+      "path": "results/tables/main_evaluation.csv",
+      "description": "Primary benchmark summary for C0-C5 plus C3a configurations",
+      "generated_by": "experiments/run_tokenops_benchmark.py",
+      "used_in_paper": "Main results table"
+    },
+    {
+      "path": "results/tables/statistical_tests.csv",
+      "description": "Statistical comparisons with multiple-testing correction and two-layer CGCA tests",
+      "generated_by": "experiments/run_tokenops_benchmark.py",
+      "used_in_paper": "Statistical validation section"
+    },
+    {
+      "path": "results/tables/ablation.csv",
+      "description": "Configuration deltas relative to C0 baseline",
+      "generated_by": "experiments/run_ablation_analysis.py",
+      "used_in_paper": "Ablation section"
+    },
+    {
+      "path": "results/tables/pareto_frontier.csv",
+      "description": "Pareto indicators for cost, quality, groundedness, and latency views",
+      "generated_by": "experiments/run_pareto_analysis.py",
+      "used_in_paper": "Pareto analysis section"
+    },
+    {
+      "path": "results/tables/sensitivity_oat.csv",
+      "description": "Seven one-at-a-time sensitivity slices",
+      "generated_by": "experiments/run_sensitivity_analysis.py",
+      "used_in_paper": "Sensitivity analysis section"
+    },
+    {
+      "path": "results/tables/cost_accounting_diagnostics.csv",
+      "description": "Reviewer-facing post-fix cost accounting diagnostics",
+      "generated_by": "scripts/cost_accounting_diagnostic.py",
+      "used_in_paper": "Artifact verification and internal audit"
+    },
+    {
+      "path": "results/traces/trace_summary.json",
+      "description": "Compact summary of full JSONL trace output",
+      "generated_by": "scripts/cost_accounting_diagnostic.py",
+      "used_in_paper": "Artifact verification"
+    },
+    {
+      "path": "results/figures/cost_per_task_by_config.png",
+      "description": "Cost per task figure",
+      "generated_by": "experiments/run_tokenops_benchmark.py",
+      "used_in_paper": "Main results figure"
+    },
+    {
+      "path": "paper/tables/main_evaluation.tex",
+      "description": "LaTeX-ready primary benchmark table",
+      "generated_by": "experiments/run_tokenops_benchmark.py",
+      "used_in_paper": "Main results table"
+    }
+  ]
+}

@@ -71,6 +71,30 @@ def compute_cgca(df: pd.DataFrame, min_denominator_warn: int = 30) -> float:
     return float(total_cost / grounded_correct)
 
 
+def compute_cgca_for_cost(df: pd.DataFrame, cost_values, min_denominator_warn: int = 30) -> float:
+    """Cost per grounded-correct answer for one explicit cost layer.
+
+    Peer-review motivation:
+    The benchmark separates model/token-side cost from escalation-adjusted
+    workflow cost. CGCA must preserve that distinction and be computed as an
+    aggregate ratio for the selected layer.
+    """
+
+    import warnings
+
+    grounded_correct = int((df["correct"] & df["grounded"]).sum())
+    if grounded_correct == 0:
+        return float("inf")
+    if grounded_correct < min_denominator_warn:
+        warnings.warn(
+            f"compute_cgca_for_cost: only {grounded_correct} grounded-correct answers "
+            f"(threshold={min_denominator_warn}). CGCA may be unstable.",
+            UserWarning,
+            stacklevel=2,
+        )
+    return float(np.asarray(cost_values, dtype=float).sum() / grounded_correct)
+
+
 def compute_escalation_adjusted_cost(df: pd.DataFrame) -> float:
     """Mean escalation-adjusted workflow cost per request.
 
@@ -119,10 +143,15 @@ def compute_all_metrics(df: pd.DataFrame) -> dict:
 
     eac = compute_escalation_adjusted_cost(df)
     model_only = compute_model_only_cost(df)
+    model_side_cost = df[["cost_model", "cost_retrieval", "cost_tool"]].sum(axis=1)
+    cgca_workflow = compute_cgca_for_cost(df, df["cost_total"])
+    cgca_model = compute_cgca_for_cost(df, model_side_cost)
     expected_tool_calls = float(df["tool_calls_expected"].sum())
     return {
         "mean_cost_per_task": float(df["cost_total"].mean()),
-        "cgca": compute_cgca(df),
+        "cgca": cgca_workflow,
+        "cgca_workflow": cgca_workflow,
+        "cgca_model": cgca_model,
         "tei_1m": tei_1m(df["success"], df["total_tokens"]),
         "success_rate": float(df["success"].mean()),
         "groundedness_rate": float(df["grounded"].mean()),
