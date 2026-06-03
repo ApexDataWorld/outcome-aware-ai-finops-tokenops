@@ -1,0 +1,4 @@
+routed_to,count,pct,workload,config,note
+workhorse,493,49.3,classification,C3_routed,"Beta(2,2) complexity distribution causes many low-risk tasks to route above low_max=0.35, landing on WORKHORSE instead of LIGHTWEIGHT_FLASH. Total cost can increase when lower correctness or schema failures trigger retries or premium escalation overhead."
+lightweight_flash,281,28.1,classification,C3_routed,"Beta(2,2) complexity distribution causes many low-risk tasks to route above low_max=0.35, landing on WORKHORSE instead of LIGHTWEIGHT_FLASH. Total cost can increase when lower correctness or schema failures trigger retries or premium escalation overhead."
+premium_reasoning,226,22.6,classification,C3_routed,"Beta(2,2) complexity distribution causes many low-risk tasks to route above low_max=0.35, landing on WORKHORSE instead of LIGHTWEIGHT_FLASH. Total cost can increase when lower correctness or schema failures trigger retries or premium escalation overhead."

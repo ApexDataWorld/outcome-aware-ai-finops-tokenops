@@ -1,0 +1,25 @@
+configuration: C3a_routed_only
+name: routed_only
+description: "C3a - Routing only (no context optimization) isolates routing effect"
+model_tier: dynamic
+routing: true
+caching: false
+context_optimization: false
+budgeting: false
+governance: false
+cascade: false
+default_model: workhorse
+routing_enabled: true
+caching_enabled: false
+context_optimization_enabled: false
+budget_enforcement_enabled: false
+governance_enabled: false
+confidence_escalation_threshold: 0.70
+routing_low_max: 0.35
+routing_high_min: 0.70
+max_input_tokens: 999999
+max_output_tokens: 32768
+max_tool_calls: 20
+max_retries: 8
+max_cost_per_request: 999.0
+max_cost: 999.0

@@ -1,0 +1,56 @@
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllllllllll}
+\toprule
+Metric & Comparison & Effect Size & CI Lower & CI Upper & p-value & Test & Population & p\_value\_corrected & reject\_corrected & correction\_method \\
+\midrule
+cost\_per\_task & C1\_budgeted\_vs\_C0\_baseline & 0.0153 & -0.0001 & 0.0003 & 0.1249 & paired\_t & all\_requests & 0.1689 & False & fdr\_bh \\
+cgca & C1\_budgeted\_vs\_C0\_baseline & -0.0951 & -0.0000 & -0.0000 & 0.0000 & paired\_t\_grounded\_correct\_requests & all\_requests & 0.0000 & True & fdr\_bh \\
+tei\_1m & C1\_budgeted\_vs\_C0\_baseline & -0.0003 & -37.3753 & 36.8508 & 0.9745 & paired\_t & all\_requests & 0.9745 & False & fdr\_bh \\
+success\_rate & C1\_budgeted\_vs\_C0\_baseline & -0.0157 & -0.0214 & 0.0035 & 0.1210 & mcnemar & all\_requests & 0.1686 & False & fdr\_bh \\
+groundedness & C1\_budgeted\_vs\_C0\_baseline & -0.0092 & -0.0137 & 0.0053 & 0.3694 & mcnemar & all\_requests & 0.4720 & False & fdr\_bh \\
+raf & C1\_budgeted\_vs\_C0\_baseline & 0.0044 & -0.0089 & 0.0097 & 0.8636 & paired\_t\_tool\_requests & tool\_requests & 0.9029 & False & fdr\_bh \\
+rwr & C1\_budgeted\_vs\_C0\_baseline & 0.0000 & N/A & N/A & N/A & paired\_t\_context\_requests & context\_requests & N/A & False & fdr\_bh \\
+latency & C1\_budgeted\_vs\_C0\_baseline & -0.0412 & -0.0028 & -0.0010 & 0.0000 & paired\_t & all\_requests & 0.0001 & True & fdr\_bh \\
+cost\_per\_task & C2\_context\_optimized\_vs\_C0\_baseline & -0.1006 & -0.0011 & -0.0007 & 0.0000 & paired\_t & all\_requests & 0.0000 & True & fdr\_bh \\
+cgca & C2\_context\_optimized\_vs\_C0\_baseline & -0.7168 & -0.0003 & -0.0002 & 0.0000 & paired\_t\_grounded\_correct\_requests & all\_requests & 0.0000 & True & fdr\_bh \\
+tei\_1m & C2\_context\_optimized\_vs\_C0\_baseline & 0.0586 & 74.4994 & 151.9337 & 0.0000 & paired\_t & all\_requests & 0.0000 & True & fdr\_bh \\
+success\_rate & C2\_context\_optimized\_vs\_C0\_baseline & 0.0694 & 0.0281 & 0.0532 & 0.0000 & mcnemar & all\_requests & 0.0000 & True & fdr\_bh \\
+groundedness & C2\_context\_optimized\_vs\_C0\_baseline & 0.0868 & 0.0276 & 0.0463 & 0.0000 & mcnemar & all\_requests & 0.0000 & True & fdr\_bh \\
+raf & C2\_context\_optimized\_vs\_C0\_baseline & 0.0056 & -0.0076 & 0.0109 & 0.8271 & paired\_t\_tool\_requests & tool\_requests & 0.8848 & False & fdr\_bh \\
+rwr & C2\_context\_optimized\_vs\_C0\_baseline & -5.7351 & -0.2563 & -0.2536 & 0.0000 & paired\_t\_context\_requests & context\_requests & 0.0000 & True & fdr\_bh \\
+latency & C2\_context\_optimized\_vs\_C0\_baseline & -0.7386 & -0.2358 & -0.2229 & 0.0000 & paired\_t & all\_requests & 0.0000 & True & fdr\_bh \\
+cost\_per\_task & C3\_routed\_vs\_C0\_baseline & -0.0575 & -0.0007 & -0.0003 & 0.0000 & paired\_t & all\_requests & 0.0000 & True & fdr\_bh \\
+cgca & C3\_routed\_vs\_C0\_baseline & -0.9011 & -0.0012 & -0.0012 & 0.0000 & paired\_t\_grounded\_correct\_requests & all\_requests & 0.0000 & True & fdr\_bh \\
+tei\_1m & C3\_routed\_vs\_C0\_baseline & -0.0822 & -222.4762 & -139.9886 & 0.0000 & paired\_t & all\_requests & 0.0000 & True & fdr\_bh \\
+success\_rate & C3\_routed\_vs\_C0\_baseline & -0.0830 & -0.0661 & -0.0386 & 0.0000 & mcnemar & all\_requests & 0.0000 & True & fdr\_bh \\
+groundedness & C3\_routed\_vs\_C0\_baseline & 0.0063 & -0.0063 & 0.0123 & 0.5401 & mcnemar & all\_requests & 0.6539 & False & fdr\_bh \\
+raf & C3\_routed\_vs\_C0\_baseline & 0.0323 & -0.0034 & 0.0155 & 0.2064 & paired\_t\_tool\_requests & tool\_requests & 0.2713 & False & fdr\_bh \\
+rwr & C3\_routed\_vs\_C0\_baseline & -5.7351 & -0.2563 & -0.2536 & 0.0000 & paired\_t\_context\_requests & context\_requests & 0.0000 & True & fdr\_bh \\
+latency & C3\_routed\_vs\_C0\_baseline & -1.1710 & -0.9102 & -0.8804 & 0.0000 & paired\_t & all\_requests & 0.0000 & True & fdr\_bh \\
+cost\_per\_task & C3a\_routed\_only\_vs\_C0\_baseline & 0.0036 & -0.0001 & 0.0003 & 0.7180 & paired\_t & all\_requests & 0.8469 & False & fdr\_bh \\
+cgca & C3a\_routed\_only\_vs\_C0\_baseline & -0.8023 & -0.0011 & -0.0010 & 0.0000 & paired\_t\_grounded\_correct\_requests & all\_requests & 0.0000 & True & fdr\_bh \\
+tei\_1m & C3a\_routed\_only\_vs\_C0\_baseline & -0.1101 & -282.5382 & -193.8493 & 0.0000 & paired\_t & all\_requests & 0.0000 & True & fdr\_bh \\
+success\_rate & C3a\_routed\_only\_vs\_C0\_baseline & -0.1232 & -0.0923 & -0.0646 & 0.0000 & mcnemar & all\_requests & 0.0000 & True & fdr\_bh \\
+groundedness & C3a\_routed\_only\_vs\_C0\_baseline & -0.0773 & -0.0476 & -0.0272 & 0.0000 & mcnemar & all\_requests & 0.0000 & True & fdr\_bh \\
+raf & C3a\_routed\_only\_vs\_C0\_baseline & 0.0031 & -0.0080 & 0.0089 & 0.9039 & paired\_t\_tool\_requests & tool\_requests & 0.9240 & False & fdr\_bh \\
+rwr & C3a\_routed\_only\_vs\_C0\_baseline & 0.0000 & N/A & N/A & N/A & paired\_t\_context\_requests & context\_requests & N/A & False & fdr\_bh \\
+latency & C3a\_routed\_only\_vs\_C0\_baseline & -1.0049 & -0.7557 & -0.7271 & 0.0000 & paired\_t & all\_requests & 0.0000 & True & fdr\_bh \\
+cost\_per\_task & C4\_cached\_vs\_C0\_baseline & -0.1859 & -0.0019 & -0.0015 & 0.0000 & paired\_t & all\_requests & 0.0000 & True & fdr\_bh \\
+cgca & C4\_cached\_vs\_C0\_baseline & -0.9884 & -0.0015 & -0.0014 & 0.0000 & paired\_t\_grounded\_correct\_requests & all\_requests & 0.0000 & True & fdr\_bh \\
+tei\_1m & C4\_cached\_vs\_C0\_baseline & -0.0023 & -47.8530 & 38.2684 & 0.8202 & paired\_t & all\_requests & 0.8848 & False & fdr\_bh \\
+success\_rate & C4\_cached\_vs\_C0\_baseline & 0.0318 & 0.0066 & 0.0322 & 0.0016 & mcnemar & all\_requests & 0.0022 & True & fdr\_bh \\
+groundedness & C4\_cached\_vs\_C0\_baseline & 0.0786 & 0.0262 & 0.0432 & 0.0000 & mcnemar & all\_requests & 0.0000 & True & fdr\_bh \\
+raf & C4\_cached\_vs\_C0\_baseline & 0.0171 & -0.0054 & 0.0120 & 0.5030 & paired\_t\_tool\_requests & tool\_requests & 0.6253 & False & fdr\_bh \\
+rwr & C4\_cached\_vs\_C0\_baseline & -5.7351 & -0.2563 & -0.2536 & 0.0000 & paired\_t\_context\_requests & context\_requests & 0.0000 & True & fdr\_bh \\
+latency & C4\_cached\_vs\_C0\_baseline & -1.1493 & -1.1386 & -1.0992 & 0.0000 & paired\_t & all\_requests & 0.0000 & True & fdr\_bh \\
+cost\_per\_task & C5\_full\_tokenops\_vs\_C0\_baseline & 0.2820 & 0.1300 & 0.1495 & 0.0000 & paired\_t & all\_requests & 0.0000 & True & fdr\_bh \\
+cgca & C5\_full\_tokenops\_vs\_C0\_baseline & -0.9810 & -0.0015 & -0.0014 & 0.0000 & paired\_t\_grounded\_correct\_requests & all\_requests & 0.0000 & True & fdr\_bh \\
+tei\_1m & C5\_full\_tokenops\_vs\_C0\_baseline & 0.0030 & -36.0044 & 46.5505 & 0.7666 & paired\_t & all\_requests & 0.8601 & False & fdr\_bh \\
+success\_rate & C5\_full\_tokenops\_vs\_C0\_baseline & 0.0347 & 0.0071 & 0.0329 & 0.0006 & mcnemar & all\_requests & 0.0008 & True & fdr\_bh \\
+groundedness & C5\_full\_tokenops\_vs\_C0\_baseline & 0.0741 & 0.0235 & 0.0425 & 0.0000 & mcnemar & all\_requests & 0.0000 & True & fdr\_bh \\
+raf & C5\_full\_tokenops\_vs\_C0\_baseline & -0.0077 & -0.0103 & 0.0072 & 0.7621 & paired\_t\_tool\_requests & tool\_requests & 0.8601 & False & fdr\_bh \\
+rwr & C5\_full\_tokenops\_vs\_C0\_baseline & -5.7351 & -0.2563 & -0.2536 & 0.0000 & paired\_t\_context\_requests & context\_requests & 0.0000 & True & fdr\_bh \\
+latency & C5\_full\_tokenops\_vs\_C0\_baseline & -1.1538 & -1.1430 & -1.1024 & 0.0000 & paired\_t & all\_requests & 0.0000 & True & fdr\_bh \\
+\bottomrule
+\end{tabular}
+}

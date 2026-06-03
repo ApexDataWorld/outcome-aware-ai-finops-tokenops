@@ -1,0 +1,34 @@
+model_tiers:
+  lightweight_flash:
+    input_price_per_1k: 0.00005
+    output_price_per_1k: 0.00020
+    base_latency: 0.08
+    latency_per_token: 0.00025
+    base_correctness: 0.83
+    base_groundedness: 0.86
+    schema_failure_probability: 0.035
+    retry_probability: 0.04
+    max_output_tokens: 220
+    confidence_bias: -0.05
+  workhorse:
+    input_price_per_1k: 0.00020
+    output_price_per_1k: 0.00070
+    base_latency: 0.22
+    latency_per_token: 0.00045
+    base_correctness: 0.90
+    base_groundedness: 0.92
+    schema_failure_probability: 0.018
+    retry_probability: 0.025
+    max_output_tokens: 420
+    confidence_bias: 0.0
+  premium_reasoning:
+    input_price_per_1k: 0.00100
+    output_price_per_1k: 0.00300
+    base_latency: 0.55
+    latency_per_token: 0.00090
+    base_correctness: 0.96
+    base_groundedness: 0.965
+    schema_failure_probability: 0.006
+    retry_probability: 0.012
+    max_output_tokens: 700
+    confidence_bias: 0.05

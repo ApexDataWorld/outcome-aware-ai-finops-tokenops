@@ -1,0 +1,13 @@
+configuration: C1_budgeted
+routing: false
+caching: false
+context_optimization: false
+budgeting: true
+governance: false
+cascade: false
+default_model: premium_reasoning
+max_input_tokens: 4500
+max_output_tokens: 420
+max_tool_calls: 5
+max_retries: 2
+max_cost: 0.08

@@ -1,0 +1,8 @@
+configuration: C0_baseline
+routing: false
+caching: false
+context_optimization: false
+budgeting: false
+governance: false
+cascade: false
+default_model: premium_reasoning

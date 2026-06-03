@@ -1,0 +1,8 @@
+configuration,cost,success,groundedness,latency,quality_composite,is_cost_success_pareto,is_cost_groundedness_pareto,is_multiobjective_pareto,is_pareto_efficient
+C0_baseline,0.0056971081,0.7541,0.8749,4.178844999999999,0.8145,False,False,False,False
+C1_budgeted,0.0058354659999999,0.7446,0.8707,4.1635,0.80765,False,False,False,False
+C2_context_optimized,0.0048316834,0.7941,0.9119,4.1203,0.853,True,True,True,True
+C3_routed,0.00515833204,0.7019,0.8778,2.5795000000000003,0.7898499999999999,False,False,False,False
+C3a_routed_only,0.00573117796,0.6764,0.8372,3.171924999999997,0.7568,False,False,False,False
+C4_cached,0.0039901504149999,0.7734,0.9092,2.401344999999999,0.8412999999999999,True,True,True,True
+C5_full_tokenops,0.14551799678,0.7749,0.9071,2.3644749999999988,0.841,False,False,True,False

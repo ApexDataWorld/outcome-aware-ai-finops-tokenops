@@ -1,0 +1,9 @@
+workloads:
+  classification:
+    share: 0.35
+  summarization:
+    share: 0.25
+  rag_qa:
+    share: 0.25
+  tool_agent:
+    share: 0.15

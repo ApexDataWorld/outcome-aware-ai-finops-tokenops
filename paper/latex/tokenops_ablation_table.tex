@@ -1,0 +1,15 @@
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllllll}
+\toprule
+Configuration & $\Delta$ Cost & $\Delta$ CGCA & $\Delta$ Success & $\Delta$ Groundedness & $\Delta$ Latency & $\Delta$ RAF & $\Delta$ RWR \\
+\midrule
+C0\_baseline & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 \\
+C1\_budgeted & 0.0001 & 0.0003 & -0.0095 & -0.0042 & -0.0153 & 0.0098 & 0.0000 \\
+C2\_context\_optimized & -0.0009 & -0.0015 & 0.0400 & 0.0370 & -0.0585 & 0.0052 & -0.2551 \\
+C3\_routed & -0.0005 & -0.0003 & -0.0522 & 0.0029 & -1.5993 & 0.1320 & -0.2551 \\
+C3a\_routed\_only & 0.0000 & 0.0008 & -0.0777 & -0.0377 & -1.0069 & 0.0997 & 0.0000 \\
+C4\_cached & -0.0017 & -0.0024 & 0.0193 & 0.0343 & -1.7775 & 0.1150 & -0.2551 \\
+C5\_full\_tokenops & 0.1398 & 0.1776 & 0.0208 & 0.0322 & -1.8144 & 0.1039 & -0.2551 \\
+\bottomrule
+\end{tabular}
+}

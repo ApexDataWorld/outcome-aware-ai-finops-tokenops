@@ -1,0 +1,6 @@
+seed: 2026
+num_requests: 10000
+retrieval_cost_per_request: 0.00005
+tool_cost_per_call: 0.0002
+human_review_cost: 2.0
+rework_cost: 0.05

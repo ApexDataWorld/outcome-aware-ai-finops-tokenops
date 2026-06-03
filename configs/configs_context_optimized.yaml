@@ -1,0 +1,13 @@
+configuration: C2_context_optimized
+routing: false
+caching: false
+context_optimization: true
+budgeting: true
+governance: false
+cascade: false
+default_model: premium_reasoning
+max_input_tokens: 3800
+max_output_tokens: 320
+max_tool_calls: 5
+max_retries: 2
+max_cost: 0.08
